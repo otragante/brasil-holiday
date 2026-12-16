@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasil Holiday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0F5132; --green-2:#1B6B45; --gold:#F2C94C; --cream:#FFF8E6; --ink:#1E2A24; --mute:#6B7570;
+    --line:#E6ECE8; --card:#FFFFFF; --bg:#F6F8F5;
+    --Travel:#0F5132;--Travel-bg:#CFE8D9;
+    --Family:#8A1C4A;--Family-bg:#F9DDE8;
+    --Food:#174EA6;--Food-bg:#D6E6FB;
+    --Outing:#7A5B00;--Outing-bg:#FFF1C2;
+    --Beach:#A3410F;--Beach-bg:#FFDCC7;
+    --Appointment:#5B2C9E;--Appointment-bg:#E6DDF7;
+    --Celebration:#0E6E7E;--Celebration-bg:#D7F1F5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;color:#fff;background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(242,201,76,.45), transparent 60%),
+      linear-gradient(160deg,#0B3D26 0%, var(--green) 45%, #13704A 100%);
+    padding:56px 24px 96px}
+  .sun{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, #FFE58A, var(--gold) 55%, rgba(242,201,76,0) 72%);opacity:.9}
+  .wrap{max-width:1100px;margin:0 auto;position:relative}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:600;color:var(--gold)}
+  h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(38px,6vw,68px);line-height:1;margin:12px 0 14px}
+  .dates{font-size:17px;opacity:.9}
+  .count{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .count .box{background:rgba(255,255,255,.1);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);
+    border-radius:16px;padding:14px 18px;min-width:96px;text-align:center}
+  .count .n{font-family:Fraunces,serif;font-size:34px;font-weight:800;color:var(--gold);line-height:1}
+  .count .l{font-size:11px;text-transform:uppercase;letter-spacing:.12em;opacity:.8;margin-top:6px}
+  .wave{position:absolute;left:0;right:0;bottom:-1px;height:70px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-54px auto 0;max-width:1100px;padding:0 24px;position:relative}
+  .stat{background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px rgba(15,81,50,.08);border:1px solid var(--line)}
+  .stat .n{font-size:28px;font-weight:700;color:var(--green)}
+  .stat .l{font-size:13px;color:var(--mute);margin-top:2px}
+
+  /* Controls */
+  main{max-width:1100px;margin:0 auto;padding:28px 24px 64px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 22px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:500 13px Inter;cursor:pointer;color:var(--ink);transition:.15s}
+  .chip:hover{border-color:var(--green)}
+  .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+  .toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);cursor:pointer;user-select:none}
+  .toggle input{accent-color:var(--green);width:16px;height:16px}
+  h2{font-family:Fraunces,serif;font-size:28px;margin:34px 0 14px;color:var(--green)}
+
+  /* Week grid */
+  .week-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:22px 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:150px;display:flex;flex-direction:column;gap:6px;transition:.15s}
+  .day:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.06)}
+  .day.out{background:transparent;border-style:dashed;opacity:.45}
+  .day.travel{background:linear-gradient(180deg,#E7F4EC,#fff)}
+  .day.today{outline:3px solid var(--gold);outline-offset:-1px}
+  .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+  .dn{font-family:Fraunces,serif;font-size:26px;font-weight:800;color:var(--green);line-height:1}
+  .dw{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);font-weight:600}
+  .badge{font-size:10px;font-weight:700;background:var(--gold);color:var(--green);border-radius:6px;padding:2px 6px}
+  .it{font-size:12.5px;line-height:1.3;border-radius:9px;padding:6px 8px;border-left:3px solid}
+  .it .t{font-weight:700;margin-right:4px}
+  .it.maybe{border-left-style:dashed;opacity:.8}
+  .it.maybe::after{content:" ?";font-weight:700}
+  .it small{display:block;opacity:.75;margin-top:2px}
+
+  /* Food */
+  .food{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .fc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative}
+  .fc h3{margin:0 0 4px;font-size:16px}
+  .fc .m{font-size:13px;color:var(--mute)}
+  .fc .p{position:absolute;top:14px;right:16px;font-weight:700;color:var(--Food)}
+  .fc.booked{border-color:var(--green);background:#F1F9F4}
+  footer{text-align:center;color:var(--mute);font-size:12px;padding:24px}
+  .loading{padding:60px;text-align:center;color:var(--mute)}
+
+  @media (max-width:820px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:1fr}
+    .day{min-height:0}
+    .day.out{display:none}
+    .toggle{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="sun"></div>
+  <div class="wrap">
+    <div class="eyebrow">Curitiba · Paraná · Litoral</div>
+    <h1 id="title">Brasil Holiday</h1>
+    <div class="dates" id="dates"></div>
+    <div class="count" id="count"></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#F6F8F5" d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,35 L1440,70 L0,70 Z"/></svg>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<main>
+  <div id="app" class="loading">Loading the trip…</div>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const CATS = ['Travel','Family','Food','Outing','Beach & trips','Appointment','Celebration'];
+const cssKey = c => c === 'Beach & trips' ? 'Beach' : c;
+const state = { cat: 'All', hideMaybe: false, data: null };
+
+function parseISO(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+const fmtLong = d => d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const esc = s => String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function render(){
+  const {settings:s, plans, food, updated} = state.data;
+  const arrive=parseISO(s.arrive), leave=parseISO(s.leave), home=parseISO(s.home);
+  const today=new Date(); today.setHours(0,0,0,0);
+  document.getElementById('title').textContent = s.title || 'Brasil Holiday';
+  document.title = s.title || 'Brasil Holiday';
+  const days = Math.round((leave-arrive)/864e5)+1;
+  document.getElementById('dates').textContent = fmtLong(arrive)+'  →  '+fmtLong(leave)+'  ·  '+days+' days';
+
+  tick(arrive, leave);
+
+  const confirmed = plans.filter(p=>p.status==='Confirmed').length;
+  const maybe = plans.filter(p=>p.status==='Maybe').length;
+  const beach = new Set(plans.filter(p=>p.category==='Beach & trips').map(p=>p.date)).size;
+  document.getElementById('stats').innerHTML = [
+    [plans.length,'plans in total'],[confirmed,'confirmed'],[maybe,'still to decide'],[beach,'beach & trip days']
+  ].map(([n,l])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+
+  // Filter bar
+  let html = '<div class="bar">' + ['All',...CATS].map(c=>{
+      const k=cssKey(c);
+      const dot = c==='All'?'':`<span class="dot" style="background:var(--${k})"></span>`;
+      return `<button class="chip ${state.cat===c?'on':''}" data-cat="${c}">${dot}${c}</button>`;
+    }).join('') +
+    `<label class="toggle"><input type="checkbox" id="hm" ${state.hideMaybe?'checked':''}> Hide maybes</label></div>`;
+
+  const shown = plans.filter(p=>(state.cat==='All'||p.category===state.cat)&&(!state.hideMaybe||p.status!=='Maybe'));
+  const byDate = {}; shown.forEach(p=>(byDate[p.date]=byDate[p.date]||[]).push(p));
+
+  // Calendar weeks, Monday first
+  const start = new Date(arrive); start.setDate(start.getDate()-((start.getDay()+6)%7));
+  const end = new Date(home); end.setDate(end.getDate()+(6-((end.getDay()+6)%7)));
+  html += '<h2>Day by day</h2>';
+  let w=1;
+  for(let d=new Date(start); d<=end; ){
+    html += `<div class="week-label">Week ${w++}</div><div class="grid">`;
+    for(let i=0;i<7;i++,d.setDate(d.getDate()+1)){
+      const k=iso(d), items=byDate[k]||[];
+      const out = d<arrive || d>home;
+      const travel = [s.arrive,s.leave,s.home].includes(k);
+      const isToday = +d===+today;
+      html += `<div class="day ${out?'out':''} ${travel?'travel':''} ${isToday?'today':''}">
+        <div class="dh"><div><div class="dw">${d.toLocaleDateString('en-GB',{weekday:'short'})} · ${d.toLocaleDateString('en-GB',{month:'short'})}</div><div class="dn">${d.getDate()}</div></div>${isToday?'<span class="badge">TODAY</span>':''}</div>
+        ${items.map(p=>{const c=cssKey(p.category)||'Outing';
+          return `<div class="it ${p.status==='Maybe'?'maybe':''}" style="background:var(--${c}-bg);color:var(--${c});border-color:var(--${c})">${p.time?`<span class="t">${esc(p.time)}</span>`:''}${esc(p.plan)}${p.cost?`<small>${esc(p.cost)} pp</small>`:''}${p.notes?`<small>${esc(p.notes)}</small>`:''}</div>`}).join('')}
+      </div>`;
+    }
+    html += '</div>';
+  }
+
+  if(food.length){
+    html += '<h2>Food ideas, not booked yet</h2><div class="food">' + food.map(f=>`
+      <div class="fc ${f.booked?'booked':''}"><div class="p">${esc(f.cost)}</div><h3>${esc(f.place)}</h3>
+      <div class="m">${[f.type,f.area].filter(Boolean).map(esc).join(' · ')}</div>
+      ${f.notes?`<div class="m" style="margin-top:6px">${esc(f.notes)}</div>`:''}
+      ${f.booked?'<div class="m" style="margin-top:6px;color:var(--green);font-weight:600">Booked</div>':''}</div>`).join('') + '</div>';
+  }
+
+  const app=document.getElementById('app'); app.className=''; app.innerHTML=html;
+  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat;render();});
+  document.getElementById('hm').onchange=e=>{state.hideMaybe=e.target.checked;render();};
+  document.getElementById('foot').textContent = 'Live from the Google Sheet · loaded '+updated;
+}
+
+let timer;
+function tick(arrive, leave){
+  clearInterval(timer);
+  const el=document.getElementById('count');
+  const draw=()=>{
+    const now=new Date(), target=new Date(arrive); target.setHours(10,20,0,0);
+    if(now<target){
+      let ms=target-now; const d=Math.floor(ms/864e5); ms%=864e5;
+      const h=Math.floor(ms/36e5); ms%=36e5; const m=Math.floor(ms/6e4);
+      el.innerHTML=[[d,'days'],[h,'hours'],[m,'minutes']].map(([n,l])=>`<div class="box"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('')+
+        `<div class="box" style="display:flex;align-items:center"><div class="l" style="margin:0;opacity:1">until we land</div></div>`;
+    } else {
+      const end=new Date(leave); end.setHours(23,59,0,0);
+      const day=Math.floor((new Date().setHours(0,0,0,0)-new Date(arrive).setHours(0,0,0,0))/864e5)+1;
+      el.innerHTML = now<=end
+        ? `<div class="box"><div class="n">Day ${day}</div><div class="l">aproveita!</div></div>`
+        : `<div class="box"><div class="n">Até a próxima</div><div class="l">trip finished</div></div>`;
+    }
+  };
+  draw(); timer=setInterval(draw,30000);
+}
+
+const PUB = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwEp55EsKkZNw6D8GrO5cNM6xwDaW1SpJ55sA2uojOrcxOBnbB6zZiD0UnHz3qS6-pchuIl4wCR7q_/pub?single=true&output=csv&gid=";
+function csv(text){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){ if(c=='"'){ if(text[i+1]=='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c=='"') q=true; else if(c==','){row.push(f);f='';}
+    else if(c=='\n'){row.push(f);rows.push(row);row=[];f='';} else if(c!='\r') f+=c; }
+  if(f||row.length){row.push(f);rows.push(row);} return rows;
+}
+const MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+function toISO(s){
+  let m=String(s).match(/(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})/);
+  if(m&&MON[m[2]]) return m[3]+'-'+String(MON[m[2]]).padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  m=String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m) return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  return '';
+}
+async function load(){
+  try{
+    const get=g=>fetch(PUB+g+'&t='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(csv);
+    const [p,f,s]=await Promise.all([get(1),get(2),get(3)]);
+    const val=k=>(s.find(r=>r[0]===k)||[])[1]||'';
+    const settings={title:val('Trip name'),arrive:toISO(val('Arrive in Brazil')),leave:toISO(val('Leave Brazil')),home:toISO(val('Back home'))};
+    const plans=p.slice(1).map(r=>({date:toISO(r[0]),time:r[2],category:r[3],plan:r[4],cost:r[5],status:r[6]||'Confirmed',notes:r[7]}))
+      .filter(x=>x.date&&x.plan&&x.status!=='Cancelled');
+    const food=f.slice(1).filter(r=>r[0]).map(r=>({place:r[0],type:r[1],area:r[2],cost:r[3],notes:r[4],booked:r[5]==='TRUE'}));
+    state.data={settings,plans,food,updated:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+    render();
+  }catch(e){document.getElementById('app').textContent='Could not load the calendar right now ('+e.message+'). Try refreshing in a minute.';}
+}
+load();
+</script>
+</body>
+</html>
